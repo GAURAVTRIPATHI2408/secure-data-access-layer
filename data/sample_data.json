@@ -1,0 +1,60 @@
+{
+  "users": [
+    {
+      "user_id": "alice",
+      "tenant_id": "company_A",
+      "department": "Sales",
+      "clearance": "internal",
+      "active": true
+    },
+    {
+      "user_id": "bob",
+      "tenant_id": "company_A",
+      "department": "Finance",
+      "clearance": "confidential",
+      "active": true
+    },
+    {
+      "user_id": "charlie",
+      "tenant_id": "company_B",
+      "department": "Analytics",
+      "clearance": "internal",
+      "active": true
+    }
+  ],
+  "tables": [
+    {
+      "table": "sales_data",
+      "tenant_id": "company_A",
+      "allowed_departments": ["Sales"],
+      "allowed_actions": ["read"],
+      "classification": "internal",
+      "rows": [
+        {"id": 1, "product": "Laptop", "sales": 50000},
+        {"id": 2, "product": "Mobile", "sales": 30000}
+      ]
+    },
+    {
+      "table": "finance_data",
+      "tenant_id": "company_A",
+      "allowed_departments": ["Finance"],
+      "allowed_actions": ["read"],
+      "classification": "confidential",
+      "rows": [
+        {"id": 1, "revenue": 100000},
+        {"id": 2, "revenue": 150000}
+      ]
+    },
+    {
+      "table": "analytics_data",
+      "tenant_id": "company_B",
+      "allowed_departments": ["Analytics"],
+      "allowed_actions": ["read"],
+      "classification": "internal",
+      "rows": [
+        {"id": 1, "report": "Monthly Analysis"},
+        {"id": 2, "report": "Customer Trends"}
+      ]
+    }
+  ]
+}
